@@ -1,0 +1,141 @@
+/* TaskCard — Stitch style */
+.task-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 10px 9px;
+  display: flex;
+  gap: 7px;
+  cursor: grab;
+  transition: border-color var(--transition), opacity var(--transition);
+  animation: slideUp 0.12s ease;
+  touch-action: none;
+}
+.task-card:hover            { border-color: var(--border-hover); }
+.task-card.dragging         { opacity: 0.25; }
+.task-card.task-overdue     { border-left: 2px solid var(--priority-urgent); }
+
+/* Drag handle */
+.task-drag-handle {
+  color: var(--text-muted);
+  cursor: grab;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 2px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--transition);
+  touch-action: none;
+}
+.task-card:hover .task-drag-handle { opacity: 1; }
+
+/* Body */
+.task-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Title row */
+.task-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.task-title {
+  font-size: 0.855rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+  flex: 1;
+}
+.task-title.task-done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Actions */
+.task-actions {
+  display: flex;
+  gap: 1px;
+  opacity: 0;
+  transition: opacity var(--transition);
+  flex-shrink: 0;
+}
+.task-card:hover .task-actions { opacity: 1; }
+
+.task-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+.task-btn:hover       { background: var(--bg-hover); color: var(--text-primary); }
+.task-btn.danger:hover { color: var(--priority-urgent); }
+
+/* Tags */
+.task-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+
+/* Meta: priority + date */
+.task-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Priority — text only (stitch: minimal) */
+.task-priority {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.task-priority-low    { color: var(--text-muted); }
+.task-priority-medium { color: var(--text-secondary); }
+.task-priority-high   { color: var(--priority-high); }
+.task-priority-urgent { color: var(--priority-urgent); }
+
+/* Due date */
+.task-due {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.task-due.task-due-overdue { color: var(--priority-urgent); }
+
+/* Project badge (GlobalKanban) */
+.task-project-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  margin-top: 2px;
+}
+.task-project-name {
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Touch-friendly tap targets on mobile */
+@media (max-width: 768px) {
+  .task-card { padding: 11px 12px 10px; }
+  .task-actions { opacity: 1; } /* always visible on touch */
+  .task-drag-handle { display: none; } /* hide drag handle on mobile */
+}

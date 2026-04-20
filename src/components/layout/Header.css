@@ -1,0 +1,126 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: var(--header-height);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  z-index: 90;
+  flex-wrap: wrap; /* allows mobile-search-bar to drop below */
+}
+
+/* Left */
+.header-left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.header-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Center search (desktop) */
+.header-center { flex: 1; max-width: 380px; }
+
+.search-wrap { position: relative; width: 100%; }
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  padding: 7px 14px 7px 34px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.search-input:focus { border-color: rgba(255,255,255,0.25); }
+.search-input::placeholder { color: var(--text-muted); }
+
+/* Right */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* View tabs */
+.view-tabs {
+  display: flex;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 2px;
+}
+.view-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+.view-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+.view-tab.active { background: var(--text-primary); color: var(--bg-primary); }
+
+.active-icon { color: var(--text-primary) !important; }
+
+/* Mobile search toggle — hidden on desktop */
+.mobile-search-btn { display: none; }
+
+/* Mobile search bar (full-width row below header) */
+.mobile-search-bar {
+  display: none;
+  width: 100%;
+  position: relative;
+  padding: 8px 0 6px;
+  border-top: 1px solid var(--border);
+  order: 10; /* push to end of flex row */
+}
+.mobile-search-bar .search-input {
+  padding-left: 34px;
+  background: var(--bg-elevated);
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .header {
+    left: 0;
+    padding: 0 14px;
+    /* Allow expanding for search bar */
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--header-height);
+    align-content: center;
+    row-gap: 0;
+  }
+
+  .header-center { display: none; } /* replaced by mobile-search-bar */
+
+  .mobile-search-btn { display: flex; }
+
+  .mobile-search-bar { display: flex; align-items: center; gap: 8px; }
+
+  .header-title { font-size: 0.9rem; }
+}

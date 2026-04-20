@@ -1,0 +1,208 @@
+.dashboard { max-width: 1400px; }
+
+/* Stat Cards */
+.stat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card-alert {
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.stat-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-card-body { min-width: 0; }
+
+.stat-card-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stat-card-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.stat-card-trend {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+}
+
+.dashboard-col-main { display: flex; flex-direction: column; gap: 20px; }
+.dashboard-col-side  { display: flex; flex-direction: column; gap: 20px; }
+
+/* Dash Card */
+.dash-card { padding: 22px; }
+
+.dash-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.dash-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Workspace Overview Rows */
+.workspace-overview-list { display: flex; flex-direction: column; gap: 4px; }
+
+.ws-overview-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  width: 100%;
+  text-align: left;
+  color: var(--text-primary);
+  transition: background var(--transition);
+}
+.ws-overview-row:hover { background: var(--bg-hover); }
+
+.ws-overview-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.ws-icon-personal   { background: var(--accent-personal-bg); }
+.ws-icon-university { background: var(--accent-university-bg); }
+.ws-icon-work       { background: var(--accent-work-bg); }
+
+.ws-overview-info { flex: 1; min-width: 0; }
+.ws-overview-name { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.ws-overview-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 1px; }
+.ws-overview-progress {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* Recent Projects */
+.recent-projects-list { display: flex; flex-direction: column; gap: 4px; }
+
+.recent-proj-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  width: 100%;
+  text-align: left;
+  transition: background var(--transition);
+}
+.recent-proj-row:hover { background: var(--bg-hover); }
+
+.recent-proj-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.recent-proj-info { flex: 1; min-width: 0; }
+.recent-proj-title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.recent-proj-meta  { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+
+.recent-proj-prog { flex-shrink: 0; }
+.recent-proj-perc { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+
+/* Alert Card */
+.alert-card { border-color: rgba(239,68,68,0.2); }
+.alert-title { color: var(--priority-urgent) !important; }
+
+.alert-list { display: flex; flex-direction: column; gap: 8px; }
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+
+.alert-item-title { flex: 1; color: var(--text-primary); font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alert-item-date  { font-size: 0.75rem; color: var(--priority-urgent); font-weight: 600; flex-shrink: 0; }
+
+/* Rings */
+.rings-row { display: flex; justify-content: space-around; align-items: center; padding: 8px 0; }
+.ring-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ring-label { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
+.ring-sub   { font-size: 0.8rem; font-weight: 700; color: var(--text-primary); }
+
+/* Stat card hover — removed lift, keep flat stitch */
+.stat-card:hover { transform: none; box-shadow: none; border-color: var(--border-hover); }
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .stat-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .stat-card { padding: 14px 16px; gap: 11px; }
+  .stat-card-value { font-size: 1.4rem; }
+  .stat-card-icon  { width: 36px; height: 36px; }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dash-card { padding: 16px; }
+
+  .ws-overview-row { padding: 10px 10px; gap: 10px; }
+  .ws-overview-icon { width: 32px; height: 32px; font-size: 0.95rem; }
+}
+
